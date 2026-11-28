@@ -18,12 +18,6 @@ public class Cliente extends Pessoa {
         this.cont = new ArrayList<>(); 
     }
 
-    public Cliente(String idCliente, String idMesa, String nome, String cpf) {
-        super(nome, cpf);
-        this.end = new ArrayList<>(); 
-        this.cont = new ArrayList<>(); 
-    }                
-
     public String getIdCliente() {
         return idCliente;
     }

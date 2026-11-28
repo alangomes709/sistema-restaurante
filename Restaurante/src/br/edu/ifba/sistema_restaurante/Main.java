@@ -22,8 +22,8 @@ public class Main {
         
         Cliente c = new Cliente("C3", "Thiago", "93466544531");
         
-        Endereco end = new Endereco("E3", "R. Thiago Mendes", "76519000", "lagoa nova", 89);
-        Endereco end2 = new Endereco("E4", "R. Neiva Pinto", "76519000", "lagoa funda", 54);
+        Endereco end = new Endereco("E3", "R. Thiago Mendes", "76519000", "lagoa nova", 9999999);
+        Endereco end2 = new Endereco("E4", "R. Neiva Pinto", "76519000", "lagoa funda", 5555554);
         
         Contato cont = new Contato("74998653211", "rob12@gmail.com");
         Contato cont2 = new Contato("74998653211", "hamburguer@gmail.com");
