@@ -67,8 +67,6 @@ public class Main {
         Comanda com = new Comanda("COM1", true, "24/05/2025", c, garc, ped, pag);
         System.out.println(com.toString());
         
-        
-
 
 //        //MOTOBOY
         System.out.println("==============================MOTOBOY");
@@ -79,14 +77,6 @@ public class Main {
             
         } catch (IllegalArgumentException e){
             System.out.println("Erro:"+e.getMessage());         
-        }
-        
-
-        
-        
-        
-        
-        
-        
+        }                       
     }
 }

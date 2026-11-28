@@ -29,7 +29,4 @@ public class Motoboy extends Pessoa {
     public String toString() {
         return "Motoboy{" + "idMotoboy=" + idMotoboy + '}';
     }
-    
-
-    
 }
