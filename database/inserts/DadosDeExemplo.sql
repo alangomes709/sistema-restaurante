@@ -107,4 +107,5 @@ JOIN Pedido pe ON pe.idPedido = c.idPedido
 JOIN Produto p ON p.idProduto = pe.idProduto
 JOIN Pagamento pg ON pg.idPagamento = c.idPagamento;
 
-SELECT * FROM Comanda, Cliente, Pedido, Produto, Contato, Endereco, Pagamento, MetodoPagamento;
+SELECT * FROM Comanda;
+, Cliente, Pedido, Produto, Contato, Endereco, Pagamento, MetodoPagamento;
