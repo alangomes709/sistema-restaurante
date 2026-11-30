@@ -16,19 +16,15 @@ public class Motoboy extends Funcionario {
     }
 
     
-    public double salarioFinal(){
-     
-        return this.getSalarioBase()+(VALOR_ENTREGA*qntEntregas);
-        
+    @Override
+    public double salarioFinal(){     
+        return this.getSalarioBase()+(VALOR_ENTREGA*qntEntregas);        
     }
 
-    
     public int getQntEntregas() {
         return qntEntregas;
     }
-    
-    
-    
+            
     public String getIdMotoboy() {
         return idMotoboy;
     }
@@ -40,9 +36,7 @@ public class Motoboy extends Funcionario {
             throw new IllegalArgumentException("Quantidade de entregas!");
         }
     }
-
-    
-    
+        
     public void setIdMotoboy(String idMotoboy) {
         if (idMotoboy != null && idMotoboy.trim().isEmpty() == false ){
             this.idMotoboy = idMotoboy;            

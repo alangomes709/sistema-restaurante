@@ -76,7 +76,6 @@ public abstract class Comanda implements Cobravel {
         }
     }
 
-
     public Pagamento getPagamento() {
         return pagamento;
     }
@@ -95,8 +94,7 @@ public abstract class Comanda implements Cobravel {
     @Override
     public double calcularTotal(){
         return pedido.calcularSubtotal() + calcularAdicional();
-    }
-    
+    }    
     
     @Override
     public String toString() {

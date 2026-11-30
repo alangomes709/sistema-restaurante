@@ -18,9 +18,7 @@ public class Endereco {
         setCep(cep);
         setBairro(bairro);
         setNumCasa(numCasa);
-    }
-    
-    
+    }        
 
     public Endereco(String idEndereco, String rua, String cep, String bairro, String complemento, int numCasa) {
         setIdEndereco(idEndereco);
@@ -30,8 +28,6 @@ public class Endereco {
         setComplemento(complemento);
         setNumCasa(numCasa);
     }
-    
-    
 
     public String getIdEndereco() {
         return idEndereco;

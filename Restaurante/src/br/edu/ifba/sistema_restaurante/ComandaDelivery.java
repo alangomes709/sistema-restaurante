@@ -44,9 +44,7 @@ public class ComandaDelivery extends Comanda {
     @Override
     protected double calcularAdicional() {
         return valorEntrega();
-    }
-    
-    
+    }    
 
     @Override
     public String toString() {
