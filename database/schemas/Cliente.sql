@@ -1,5 +1,5 @@
-use Asistema_restaurante;
-
+use sistema_restaurante;
+-- 01
 create table Endereco(
 idEndereco int not null auto_increment unique,
 primary key(idEndereco),
@@ -32,8 +32,3 @@ foreign key (idEndereco) references Endereco(idEndereco)
 );
 drop table Cliente;
 describe Cliente;
-
-
-
-
-
