@@ -2,15 +2,15 @@
 package br.edu.ifba.sistema_restaurante;
 
 
-public abstract class Funcionarios extends Pessoa{
+public abstract class Funcionario extends Pessoa{
     
     private double salarioBase;
     private String cpf;
     
-   public Funcionarios(){
+   public Funcionario(){
    }
     
-   public Funcionarios(String nome, String cpf){
+   public Funcionario(String nome, String cpf){
        super(nome);
        setCpf(cpf);
        
@@ -25,7 +25,7 @@ public abstract class Funcionarios extends Pessoa{
     }
 
     public void setCpf(String cpf) {
-        if(cpf==null && cpf.trim().isEmpty()==false && cpf.length()==11){
+        if(cpf!=null && cpf.trim().isEmpty()==false && cpf.length()==11){
         this.cpf = cpf;
         }else{
             throw new IllegalArgumentException("CPF não pode ser nulo, deve ter somente numeros e 11 caracteres!");

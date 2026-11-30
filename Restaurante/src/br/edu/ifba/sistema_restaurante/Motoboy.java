@@ -1,6 +1,6 @@
 package br.edu.ifba.sistema_restaurante;
 
-public class Motoboy extends Funcionarios {
+public class Motoboy extends Funcionario {
     public static final double VALOR_ENTREGA = 7.0;
     private String idMotoboy;
     private int qntEntregas;

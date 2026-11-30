@@ -1,6 +1,6 @@
 package br.edu.ifba.sistema_restaurante;
 
-public abstract class Comanda {
+public abstract class Comanda implements Cobravel {
     private String idComanda;
     private boolean estado;
     private String data;
@@ -17,8 +17,6 @@ public abstract class Comanda {
         setPagamento(pagamento);
     }
 
-    
-   
     
     
     public String getIdComanda() {
@@ -37,7 +35,7 @@ public abstract class Comanda {
         return estado;
     }
 
-    public void setStatus(boolean estado) {
+    public void setEstado(boolean estado) {
         this.estado = estado;
     }
 
@@ -66,8 +64,6 @@ public abstract class Comanda {
         
     }
 
-
-
     public Pedido getPedido() {
         return pedido;
     }
@@ -86,17 +82,25 @@ public abstract class Comanda {
     }
 
     public void setPagamento(Pagamento pagamento) {
-        if (status == false){
+        if (estado == false){
             this.pagamento = pagamento;  //opcional enquanto tiver aberta
         }else{
             this.pagamento = null;
         }
             
     } 
+    
+    protected abstract double calcularAdicional(); 
 
     @Override
+    public double calcularTotal(){
+        return pedido.calcularSubtotal() + calcularAdicional();
+    }
+    
+    
+    @Override
     public String toString() {
-        return "Comanda{" + "idComanda=" + idComanda + ", status=" + status + ", data=" + data + ", cliente=" + cliente + ", garcom=" + garcom + ", pedido=" + pedido + ", entrega=" + entrega + ", pagamento=" + pagamento + '}';
+        return "Comanda{" + "idComanda=" + idComanda + ", estado=" + estado + ", data=" + data + ", cliente=" + cliente + ", pedido=" + pedido + ", pagamento=" + pagamento + '}';
     }
     
 }

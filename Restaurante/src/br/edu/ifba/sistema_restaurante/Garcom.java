@@ -1,13 +1,13 @@
 package br.edu.ifba.sistema_restaurante;
 
-public class Garcom extends Funcionarios{
+public class Garcom extends Funcionario{
     public static final double COMISSAO = 0.10;
     private String idGarcom;
     
 
-//    public Garcom(String idGarcom) {
-//        setIdGarcom(idGarcom);
-//    }
+    public Garcom(String idGarcom) {
+        setIdGarcom(idGarcom);
+    }
 
     public Garcom(String idGarcom, String nome, String cpf) {
         super(nome, cpf);
