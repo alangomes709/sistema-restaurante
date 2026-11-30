@@ -1,12 +1,11 @@
 create table produto (
     idproduto int auto_increment primary key,
     descricao varchar(60) not null,
-    quantidadedisponivel int not null default 0
+    quantidadedisponivel int not null
 );
 
 create table pedido (
-    idpedido int auto_increment primary key,
-    datapedido datetime not null default current_timestamp
+    idpedido int auto_increment primary key
 );
 
 create table pedidoitem (
