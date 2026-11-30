@@ -11,13 +11,14 @@ public class Cliente extends Pessoa {
     public Cliente(){        
     }
     
-    public Cliente(String idCliente, String nome, String cpf) {
-        super(nome, cpf);
+    public Cliente(String idCliente, String nome) {
+        super(nome);
         setIdCliente(idCliente);
         this.end = new ArrayList<>();
         this.cont = new ArrayList<>(); 
     }
 
+    
     public String getIdCliente() {
         return idCliente;
     }
