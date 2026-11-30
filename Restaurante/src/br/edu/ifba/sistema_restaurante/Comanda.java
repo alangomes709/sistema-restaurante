@@ -1,35 +1,22 @@
 package br.edu.ifba.sistema_restaurante;
 
-public class Comanda {
+public abstract class Comanda implements Cobravel {
     private String idComanda;
-    private boolean status;
+    private boolean estado;
     private String data;
     private Cliente cliente;
-    private Garcom garcom;
-    private Pedido pedido;
-    private Entrega entrega;
+    private Pedido pedido;;
     private Pagamento pagamento;
 
-    public Comanda(String idComanda, boolean status, String data, Cliente cliente, Garcom garcom, Pedido pedido, Pagamento pagamento) {
+    public Comanda(String idComanda, boolean estado, String data, Cliente cliente, Pedido pedido, Pagamento pagamento) {
         setIdComanda(idComanda);
-        setStatus(status);
+        setEstado(estado);
         setData(data);
         setCliente(cliente);
-        setGarcom(garcom);
-        setPedido(pedido);       
-        setPagamento(pagamento);
-    }
-    
-    public Comanda(String idComanda, boolean status, String data, Cliente cliente, Garcom garcom, Pedido pedido, Entrega entrega, Pagamento pagamento) {
-        setIdComanda(idComanda);
-        setStatus(status);
-        setData(data);
-        setCliente(cliente);
-        setGarcom(garcom);
         setPedido(pedido);
-        setEntrega(entrega);
         setPagamento(pagamento);
     }
+
     
     
     public String getIdComanda() {
@@ -44,12 +31,12 @@ public class Comanda {
         }
     }
 
-    public boolean isStatus() {
-        return status;
+    public boolean isEstado() {
+        return estado;
     }
 
-    public void setStatus(boolean status) {
-        this.status = status;
+    public void setEstado(boolean estado) {
+        this.estado = estado;
     }
 
     public String getData() {
@@ -77,19 +64,6 @@ public class Comanda {
         
     }
 
-    public Garcom getGarcom() {
-        return garcom;
-    }
-
-    public void setGarcom(Garcom garcom) {
-        if (garcom != null){
-            this.garcom = garcom; //garcom nulo em delivery
-        }else{
-            this.garcom = null; 
-        }
-                 
-    }
-
     public Pedido getPedido() {
         return pedido;
     }
@@ -102,35 +76,29 @@ public class Comanda {
         }
     }
 
-    public Entrega getEntrega() {
-        return entrega;
-    }
-
-    public void setEntrega(Entrega entrega) {
-        if (entrega != null){
-            this.entrega = entrega;  //tambem opcional             
-        }else{
-            this.entrega = null;
-        }
-               
-    }
-
     public Pagamento getPagamento() {
         return pagamento;
     }
 
     public void setPagamento(Pagamento pagamento) {
-        if (status == false){
+        if (estado == false){
             this.pagamento = pagamento;  //opcional enquanto tiver aberta
         }else{
             this.pagamento = null;
         }
             
     } 
+    
+    protected abstract double calcularAdicional(); 
 
     @Override
+    public double calcularTotal(){
+        return pedido.calcularSubtotal() + calcularAdicional();
+    }    
+    
+    @Override
     public String toString() {
-        return "Comanda{" + "idComanda=" + idComanda + ", status=" + status + ", data=" + data + ", cliente=" + cliente + ", garcom=" + garcom + ", pedido=" + pedido + ", entrega=" + entrega + ", pagamento=" + pagamento + '}';
+        return "Comanda{" + "idComanda=" + idComanda + ", estado=" + estado + ", data=" + data + ", cliente=" + cliente + ", pedido=" + pedido + ", pagamento=" + pagamento + '}';
     }
     
 }

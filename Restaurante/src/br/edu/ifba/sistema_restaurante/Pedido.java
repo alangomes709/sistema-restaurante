@@ -51,6 +51,14 @@ public class Pedido {
         this.produto.add(produto);
     }
 
+    public double calcularSubtotal() {
+        double soma = 0;
+        for (Produtos p : produto) {
+            soma += p.getPrecoUnitario();
+        }
+        return soma * quantidadeSolicitada;
+    }
+    
     @Override
     public String toString() {
         return "Pedido{" + "idPedido=" + idPedido + ", quantidadeSolicitada=" + quantidadeSolicitada + ", produto=" + produto + '}';

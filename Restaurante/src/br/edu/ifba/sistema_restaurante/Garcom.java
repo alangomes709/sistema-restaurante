@@ -1,7 +1,9 @@
 package br.edu.ifba.sistema_restaurante;
 
-public class Garcom extends Pessoa {
+public class Garcom extends Funcionario{
+    public static final double COMISSAO = 0.10;
     private String idGarcom;
+    
 
     public Garcom(String idGarcom) {
         setIdGarcom(idGarcom);
@@ -10,7 +12,15 @@ public class Garcom extends Pessoa {
     public Garcom(String idGarcom, String nome, String cpf) {
         super(nome, cpf);
         setIdGarcom(idGarcom);
-    }        
+    }
+
+     
+    @Override
+    public double salarioFinal(){
+        return (this.getSalarioBase()*COMISSAO)+this.getSalarioBase();
+        
+    }
+        
 
     public String getIdGarcom() {
         return idGarcom;
